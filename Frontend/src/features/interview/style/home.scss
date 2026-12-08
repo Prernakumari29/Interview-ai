@@ -1,0 +1,364 @@
+.home {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 48px 32px;
+  color: #e3e1e9;
+  background: #121318;
+  text-align: left;
+  font-family: "Geist", system-ui, sans-serif;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .home-content {
+    width: 100%;
+    max-width: 1024px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 16px;
+    border: 1px solid #574048;
+    border-radius: 999px;
+    background: #1e1f25;
+    color: #debec8;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .progress-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .progress-step-active {
+    color: #ffb0cd;
+  }
+
+  .progress-icon {
+    display: inline-grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 10px;
+  }
+
+  .progress-arrow {
+    color: #a68992;
+  }
+
+  .page-intro {
+    max-width: 680px;
+  }
+
+  h1 {
+    margin: 0;
+    color: #e3e1e9;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.75px;
+    line-height: 1.2;
+  }
+
+  .page-intro p {
+    margin: 12px 0 0;
+    color: #debec8;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .interview-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #574048;
+    border-radius: 12px;
+    background: #1e1f25;
+  }
+
+  .job-card {
+    min-height: 560px;
+  }
+
+  .card-heading,
+  .card-title {
+    display: flex;
+    align-items: center;
+  }
+
+  .card-heading {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-title {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .card-title svg,
+  .upload-button svg,
+  .generate-button svg {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .card-title svg {
+    color: #cebdff;
+  }
+
+  h2 {
+    margin: 0;
+    color: #e3e1e9;
+    font-family: "Outfit", system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .textarea-label {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    flex: 1;
+    padding: 16px;
+    resize: none;
+    border: 1px solid #574048;
+    border-radius: 8px;
+    outline: none;
+    background: #1a1b20;
+    color: #e3e1e9;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+
+    &::placeholder {
+      color: #a68992;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: #ffb0cd;
+      box-shadow: 0 0 0 1px #ffb0cd;
+    }
+  }
+
+  .job-card textarea {
+    min-height: 360px;
+  }
+
+  .field-hint,
+  .resume-hint,
+  .drop-hint,
+  .file-types {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .field-hint,
+  .drop-hint,
+  .file-types {
+    color: #debec8;
+  }
+
+  .resume-card {
+    gap: 12px;
+  }
+
+  .resume-heading {
+    flex-wrap: wrap;
+  }
+
+  .file-types {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+  }
+
+  .resume-hint {
+    color: #ffb0cd;
+  }
+
+  .upload-area {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-height: 72px;
+    padding: 12px 16px;
+    border: 1px dashed #574048;
+    border-radius: 8px;
+    background: #1a1b20;
+  }
+
+  .upload-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #574048;
+    border-radius: 8px;
+    background: #292a2f;
+    color: #e3e1e9;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 120ms ease-out;
+
+    &:hover {
+      border-color: #ffb0cd;
+    }
+  }
+
+  .upload-button svg,
+  .generate-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+
+    &:focus-visible + .upload-button {
+      outline: 2px solid #cebdff;
+      outline-offset: 2px;
+    }
+  }
+
+  .form-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .description-card {
+    flex: 1;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .generate-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #f751a1;
+    color: #480028;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 120ms ease-out;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffb0cd;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    padding: 32px 20px;
+
+    .home-content {
+      gap: 24px;
+    }
+
+    .interview-form {
+      grid-template-columns: 1fr;
+    }
+
+    .job-card {
+      min-height: 480px;
+    }
+
+    .page-intro p {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    padding: 24px 16px;
+
+    .progress {
+      gap: 6px;
+      padding-inline: 10px;
+      font-size: 11px;
+    }
+
+    .form-card {
+      padding: 18px;
+    }
+
+    .upload-area {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}

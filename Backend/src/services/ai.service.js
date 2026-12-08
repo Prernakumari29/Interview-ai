@@ -1,6 +1,77 @@
-const {GoogleGenAI} = require("@google/genai")
+const {GoogleGenAI ,  Type} = require("@google/genai")
 const {z} = require("zod")
-const {zodToJsonSchema} = require("zod-to-json-schema")
+// const {zodToJsonSchema} = require("zod-to-json-schema");
+
+
+
+const geminiResponseSchema = {
+    type: Type.OBJECT,
+    properties: {
+        matchScore: {
+            type: Type.NUMBER
+        },
+        technicalQuestions: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    question: { type: Type.STRING },
+                    intention: { type: Type.STRING },
+                    answer: { type: Type.STRING }
+                },
+                required: ["question", "intention", "answer"]
+            }
+        },
+        behavioralQuestions: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    question: { type: Type.STRING },
+                    intention: { type: Type.STRING },
+                    answer: { type: Type.STRING }
+                },
+                required: ["question", "intention", "answer"]
+            }
+        },
+        skillGaps: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    skill: { type: Type.STRING },
+                    severity: {
+                        type: Type.STRING,
+                        enum: ["low", "medium", "high"]
+                    }
+                },
+                required: ["skill", "severity"]
+            }
+        },
+        preparationPlan: {
+            type: Type.ARRAY,
+            items: {
+                type: Type.OBJECT,
+                properties: {
+                    day: { type: Type.NUMBER },
+                    focus: { type: Type.STRING },
+                    tasks: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING }
+                    }
+                },
+                required: ["day", "focus", "tasks"]
+            }
+        }
+    },
+    required: [
+        "matchScore",
+        "technicalQuestions",
+        "behavioralQuestions",
+        "skillGaps",
+        "preparationPlan"
+    ]
+};
 
 
 const ai = new GoogleGenAI({
@@ -41,7 +112,7 @@ const interviewReportSchema = z.object({
         severity:z.enum(["low" , "medium" , "high"]).describe("The severity of the skill gap: low means the skill is slightly lacking or less important, medium means the candidate needs further improvement, and high means the skill is missing or is a critical requirement for the job.")
     })).describe("List of skill gap in the candidate's profile along with their severity"),
 
-    preprationPlan:z.array(z.object({
+    preparationPlan:z.array(z.object({
         day:z.number().describe("The day number in the prepration plan , starting from 1"),
         focus: z.string().describe("The main topic, skill, or subject the candidate should focus on for the day."),
         tasks:z.array(z.string()).describe("A list of specific and actionable tasks the candidate should complete to improve their skills and prepare for the target job.")
@@ -112,7 +183,7 @@ Follow these instructions carefully:
 OUTPUT REQUIREMENTS:
 
 - Return exactly these five top-level fields:
-  matchScore, technicalQuestions, behavioralQuestions, skillGaps, preprationPlan.
+  matchScore, technicalQuestions, behavioralQuestions, skillGaps, preparationPlan.
 
 - Follow the provided JSON schema exactly.
 - technicalQuestions must contain exactly 10 objects.
@@ -134,11 +205,24 @@ OUTPUT REQUIREMENTS:
         contents:prompt,
         config:{
             responseMimeType:"application/json",
-            responseSchema:zodToJsonSchema(interviewReportSchema)
+            responseSchema:geminiResponseSchema
         }
     })
 
-    return JSON.parse(response.text)
+   const responseText = response.text;
+
+if (!responseText) {
+    throw new Error("Gemini returned an empty response");
+}
+
+try {
+    return interviewReportSchema.parse(JSON.parse(responseText));
+} catch (error) {
+    console.error("Gemini response parsing failed:", error.message);
+    console.error("Response length:", responseText.length);
+    console.error("Response ending:", responseText.slice(-500));
+    throw error;
+}
 
 
 }

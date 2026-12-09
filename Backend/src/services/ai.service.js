@@ -180,6 +180,8 @@ Follow these instructions carefully:
 - Include specific daily tasks, practice questions, and revision.
 - Make the plan achievable for the candidate's stated experience level.
 
+title: z.string().describe("The title of the job for which the interview report is generated")
+
 OUTPUT REQUIREMENTS:
 
 - Return exactly these five top-level fields:

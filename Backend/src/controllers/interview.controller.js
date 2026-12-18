@@ -39,6 +39,16 @@ const generateInterviewReportController = async (req, res) => {
 
         const { selfDescription, jobDescription } = req.body;
 
+        const titleMatch = jobDescription.match(/Job Title\s*:\s*(.+)/i);
+
+const jobTitle = titleMatch?.[1]?.trim();
+
+if (!jobTitle) {
+    return res.status(400).json({
+        message: "Job title is missing in job description."
+    });
+}
+
         // Generate report using AI
         const interviewReportByAi = await generateInterviewReport({
             resume: resumeText,
@@ -46,14 +56,19 @@ const generateInterviewReportController = async (req, res) => {
             jobDescription
         });
 
+        
+
         // Save report in MongoDB
         const interviewReport = await interviewReportModel.create({
-            user: req.user.id,
-            resume: resumeText,
-            selfDescription,
-            jobDescription,
-            ...interviewReportByAi
-        });
+    user: req.user.id,
+    resume: resumeText,
+    selfDescription,
+    jobDescription,
+
+    ...interviewReportByAi,
+
+    title: jobTitle
+});
 
         return res.status(201).json({
             message: "Interview report generated successfully.",
@@ -99,14 +114,16 @@ const getInterviewReportByIdController = async (req , res) => {
 
 // ------------------------------------------------------------------------------------------------getAllInterviewReportsController
 const getAllInterviewReportsController = async (req, res) => {
-    const interviewReports = await interviewReportModel.find({ user: req.user.id }).sort({createdAt: -1}).select("-resume -selfDescription -jobDescription -techinalQuestions -behavioralQuestions -skillGaps - preparationPlan")
+    const interviewReports = await interviewReportModel
+        .find({ user: req.user.id })
+        .sort({ createdAt: -1 })
+        .select("-resume -selfDescription -jobDescription");
 
     res.status(200).json({
         message: "Interview reports fetched successfully.",
         interviewReports
-
-    })
-}
+    });
+};
 
 module.exports = {
     generateInterviewReportController,

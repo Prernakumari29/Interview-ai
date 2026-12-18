@@ -1,6 +1,32 @@
+import { useRef, useState } from "react"
+import { useInterview } from "../hooks/useInterview"
 import "../style/home.scss"
+import {useNavigate} from 'react-router' 
+
 
 const Home = () => {
+
+  const {loading , generateReport} = useInterview()
+  const[ jobDescription , setJobDescription] = useState("")
+  const[selfDescription , setSelfDescription] = useState("")
+  const resumeInputRef = useRef()
+  const navigate = useNavigate()
+
+  const handleGenerateReport = async()=>{
+    const resumeFile = resumeInputRef.current.files[0]
+    const data = await generateReport({jobDescription , selfDescription , resumeFile})
+    navigate(`/interview/${data._id}`)
+    
+  }
+
+  if(loading){
+    return(
+      <main className="loading-screen">
+        <h1>Loading your interview plan...</h1>
+      </main>
+    )
+  }
+
   return (
     <main className="home">
       <div className="home-content">
@@ -40,6 +66,7 @@ const Home = () => {
             <label className="textarea-label" htmlFor="job-description">
               <span className="visually-hidden">Job Description</span>
               <textarea
+              onChange={(e)=>setJobDescription(e.target.value)}
                 id="job-description"
                 name="jobDescription"
                 placeholder="Enter job description here..."
@@ -69,6 +96,7 @@ const Home = () => {
 
               <div className="upload-area">
                 <input
+                  ref={resumeInputRef}
                   className="visually-hidden"
                   id="resume-file"
                   name="resume"
@@ -99,6 +127,7 @@ const Home = () => {
               <label className="textarea-label" htmlFor="self-description">
                 <span className="visually-hidden">Self Description</span>
                 <textarea
+                onChange={(e)=>setSelfDescription(e.target.value)}
                   id="self-description"
                   name="selfDescription"
                   placeholder="Describe yourself in a few sentences..."
@@ -107,7 +136,8 @@ const Home = () => {
             </section>
 
             <div className="form-actions">
-              <button className="generate-button" type="button">
+              <button className="generate-button" onClick={handleGenerateReport} type="button">
+                
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" />
                 </svg>

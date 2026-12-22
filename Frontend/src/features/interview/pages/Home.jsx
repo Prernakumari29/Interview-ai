@@ -6,7 +6,7 @@ import {useNavigate} from 'react-router'
 
 const Home = () => {
 
-  const {loading , generateReport} = useInterview()
+  const {loading , generateReport , reports} = useInterview()
   const[ jobDescription , setJobDescription] = useState("")
   const[selfDescription , setSelfDescription] = useState("")
   const resumeInputRef = useRef()
@@ -28,6 +28,7 @@ const Home = () => {
   }
 
   return (
+    <div className="page-wrapper" >
     <main className="home">
       <div className="home-content">
         <header className="page-header">
@@ -147,7 +148,32 @@ const Home = () => {
           </div>
         </form>
       </div>
+
     </main>
+    <div className="show-reports">
+      {/* Recent Reports list */}
+
+      {
+        reports.length > 0 && (
+          <section className="recent-reports">
+            <h3 className="recent-reports-heading">My Recent Interview Plans -:</h3>
+            <ul className="reports-list">
+              {reports.map((report) => (
+                <li key={report._id} className="report-item" onClick={() => navigate(`/interview/${report._id}`)} >
+                  <h3>{report.title || "Untitled Position"}</h3>
+                  <p className="report-meta">Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
+                  <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--medium' : 'score--low'}`}>
+                    Match Score: {report.matchScore}%
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+    </div>
+    
   )
 }
 

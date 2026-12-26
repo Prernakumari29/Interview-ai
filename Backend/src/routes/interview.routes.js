@@ -1,7 +1,7 @@
 const express = require("express");
 const authMiddleware = require("../middleware/auth.middleware");
 const upload = require("../middleware/file.middleware");
-const { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController } = require("../controllers/interview.controller");
+const { generateInterviewReportController, getInterviewReportByIdController, getAllInterviewReportsController , generateResumePdfController} = require("../controllers/interview.controller");
 
 const interviewRouter = express.Router();
 
@@ -25,6 +25,15 @@ interviewRouter.get("/report/:interviewId" , authMiddleware , getInterviewReport
  * @access private
  */
 interviewRouter.get("/",authMiddleware , getAllInterviewReportsController )
+
+
+/**
+ * @route GET/api/interview/resume/pdf
+ * @description generate a pdf based on user self description and job description.
+ * @access private
+ */
+
+interviewRouter.post("/resume/pdf/:interviewReportId" , authMiddleware , generateResumePdfController)
 
 
 module.exports = interviewRouter
